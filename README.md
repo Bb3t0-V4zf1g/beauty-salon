@@ -31,6 +31,71 @@ See the section about [deployment](https://facebook.github.io/create-react-app/d
 
 ### `npm run eject`
 
+BeautyControl App - Sistema de Gestión de Estética
+Bienvenido a BeautyControl. Esta es una aplicación desarrollada en React diseñada para funcionar de manera multiplataforma:
+Web: Accesible desde cualquier navegador.
+Móvil (Android/iOS): Empaquetable como App nativa.
+Escritorio: Ejecutable en PC/Mac.
+🚀 1. Ejecución Web (Inicio Rápido)
+Para probar la aplicación inmediatamente en tu navegador como desarrollador:
+Prerrequisitos
+Tener instalado Node.js.
+Pasos
+Crea un nuevo proyecto de React (si no tienes uno):
+
+npx create-react-app beauty-salon
+cd beauty-salon
+
+Instala las dependencias de iconos y estilos:
+
+npm install lucide-react tailwindcss
+
+(Nota: Asegúrate de configurar Tailwind CSS en tu proyecto).
+Copia el código: Reemplaza el contenido de src/App.js con el código proporcionado en BeautyApp.jsx.
+Inicia el servidor:
+
+npm start
+
+La app se abrirá en http://localhost:3000.
+📱 2. Conversión a App Móvil (Android / iOS)
+Para convertir este código web en una aplicación instalable (.apk o .ipa), utilizamos Capacitor.
+Paso A: Preparar Capacitor
+En la terminal de tu proyecto:
+Compila la versión web de producción:
+
+npm run build
+
+Instala Capacitor:
+
+npm install @capacitor/core @capacitor/cli
+npx cap init
+# Te pedirá nombre (BeautyControl) y ID (com.beauty.app)
+
+Instala la plataforma Android (o iOS si estás en Mac):
+
+npm install @capacitor/android
+npx cap add android
+Paso B: Generar la App
+Sincroniza el código web con la carpeta nativa:
+
+npx cap sync
+
+Abre el proyecto en Android Studio:
+
+npx cap open android
+
+En Android Studio, presiona el botón "Run" (Play) para emularlo o conecta tu celular por USB para instalar la App.
+💻 3. Conversión a App de Escritorio (Windows/Mac)
+Para tener un icono en el escritorio y que funcione como un programa .exe, usamos Electron.
+Instala Electron en el proyecto:
+
+npm install --save-dev electron
+
+Crea un archivo main.js en la raíz con la configuración básica de Electron.
+En package.json, cambia el punto de entrada "main": "main.js" y añade un script "electron": "electron .".
+Ejecuta:
+
+npm run electron
 **Note: this is a one-way operation. Once you `eject`, you can't go back!**
 
 If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
